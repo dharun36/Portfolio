@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -19,19 +19,25 @@ export default function Footer() {
           </div>
 
           <div className="flex space-x-4">
-            <Link href="https://github.com/dharun36"
+            <Link
+              href="https://github.com/dharun36"
               className="text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors"
-              aria-label="GitHub profile">
+              aria-label="GitHub profile"
+            >
               <FaGithub size={20} />
             </Link>
-            <Link href="https://linkedin.com/"
+            <Link
+              href="https://linkedin.com/"
               className="text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors"
-              aria-label="LinkedIn profile">
+              aria-label="LinkedIn profile"
+            >
               <FaLinkedin size={20} />
             </Link>
-            <Link href="https://leetcode.com/u/dharun36/"
+            <Link
+              href="https://leetcode.com/u/dharun36/"
               className="text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-white transition-colors"
-              aria-label="LeetCode profile">
+              aria-label="LeetCode profile"
+            >
               <SiLeetcode size={20} />
             </Link>
           </div>

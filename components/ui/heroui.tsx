@@ -1,12 +1,12 @@
-"use client";
-import { useEffect, useState, useRef } from "react";
-import { motion, useTransform, useScroll, type Variants } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import LustreText from "@/components/ui/lustretext";
-import { useTheme } from "next-themes";
-import Globe from "@/components/ui/globe";
-import { cn } from "@/lib/utils";
+'use client';
+import { useEffect, useState, useRef } from 'react';
+import { motion, useTransform, useScroll, type Variants } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import LustreText from '@/components/ui/lustretext';
+import { useTheme } from 'next-themes';
+import Globe from '@/components/ui/globe';
+import { cn } from '@/lib/utils';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -26,14 +26,14 @@ const textVariants: Variants = {
     y: 0,
     opacity: 1,
     transition: {
-      type: "spring" as const,
+      type: 'spring' as const,
       stiffness: 120,
-      damping: 15
+      damping: 15,
     },
   },
 };
 
-declare module "@/components/ui/badge" {
+declare module '@/components/ui/badge' {
   interface BadgeProps {
     shiny?: boolean;
     shinySpeed?: number;
@@ -63,18 +63,13 @@ interface HeroUIProps {
 }
 
 export default function HeroUI({
-  title = "ScrollX UI",
-  subtitle = "Where Interactions Spark Joy",
-  badgeText = "✨ Now Open Source",
-  primaryCTA = "Get Started",
-  secondaryCTA = "Documentation",
-  features = [
-    "TypeScript First",
-    "Dark Mode",
-    "100% Customizable",
-    "MIT Licensed",
-  ],
-  className = "",
+  title = 'ScrollX UI',
+  subtitle = 'Where Interactions Spark Joy',
+  badgeText = '✨ Now Open Source',
+  primaryCTA = 'Get Started',
+  secondaryCTA = 'Documentation',
+  features = ['TypeScript First', 'Dark Mode', '100% Customizable', 'MIT Licensed'],
+  className = '',
   globeBaseColor = {
     light: [0.98, 0.98, 0.98],
     dark: [0.12, 0.12, 0.12],
@@ -93,9 +88,9 @@ export default function HeroUI({
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end start"],
+    offset: ['start start', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
 
   useEffect(() => {
     setMounted(true);
@@ -106,10 +101,7 @@ export default function HeroUI({
   return (
     <section
       ref={ref}
-      className={cn(
-        "relative overflow-hidden min-h-[90vh] flex items-center",
-        className
-      )}
+      className={cn('relative overflow-hidden min-h-[90vh] flex items-center', className)}
     >
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#374151_1px,transparent_1px)] [background-size:16px_16px]" />
@@ -122,7 +114,7 @@ export default function HeroUI({
           transition={{
             duration: 20,
             repeat: Infinity,
-            ease: "linear",
+            ease: 'linear',
           }}
         />
       </div>
@@ -134,22 +126,22 @@ export default function HeroUI({
             style={{ y }}
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 100, damping: 15 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 15 }}
           >
             <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[450px]">
               <Globe
                 baseColor={
-                  theme === "dark"
+                  theme === 'dark'
                     ? (globeBaseColor.dark as [number, number, number])
                     : (globeBaseColor.light as [number, number, number])
                 }
                 markerColor={
-                  theme === "dark"
+                  theme === 'dark'
                     ? (globeMarkerColor.dark as [number, number, number])
                     : (globeMarkerColor.light as [number, number, number])
                 }
                 glowColor={
-                  theme === "dark"
+                  theme === 'dark'
                     ? (globeGlowColor.dark as [number, number, number])
                     : (globeGlowColor.light as [number, number, number])
                 }
@@ -163,12 +155,7 @@ export default function HeroUI({
             initial="hidden"
             animate="visible"
           >
-            <Badge
-              variant="destructive"
-              className="w-fit mb-4"
-              shiny
-              shinySpeed={3}
-            >
+            <Badge variant="destructive" className="w-fit mb-4" shiny shinySpeed={3}>
               {badgeText}
             </Badge>
 
@@ -180,9 +167,10 @@ export default function HeroUI({
                 {title}
               </span>
               <span className="text-foreground mt-2 block">
-                {subtitle.includes("Interactions") ? (
+                {subtitle.includes('Interactions') ? (
                   <>
-                    Where <LustreText text="Interactions" speed={8} className="inline" /> <span className="border-b-4 border-cyan-400/50">Spark Joy</span>
+                    Where <LustreText text="Interactions" speed={8} className="inline" />{' '}
+                    <span className="border-b-4 border-cyan-400/50">Spark Joy</span>
                   </>
                 ) : (
                   subtitle
@@ -195,8 +183,13 @@ export default function HeroUI({
               variants={textVariants}
             >
               Animated, accessible, and customizable components built with
-              <Badge variant="default" className="mx-1">Framer Motion</Badge> and
-              <Badge variant="default" className="mx-1">Tailwind CSS</Badge>
+              <Badge variant="default" className="mx-1">
+                Framer Motion
+              </Badge>{' '}
+              and
+              <Badge variant="default" className="mx-1">
+                Tailwind CSS
+              </Badge>
             </motion.div>
 
             <motion.div

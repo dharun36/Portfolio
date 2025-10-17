@@ -1,12 +1,6 @@
 'use client';
 import { ReactNode, useRef, useState } from 'react';
-import {
-  motion,
-  useInView,
-  Variant,
-  Transition,
-  UseInViewOptions,
-} from 'motion/react';
+import { motion, useInView, Variant, Transition, UseInViewOptions } from 'motion/react';
 
 export type InViewProps = {
   children: ReactNode;
@@ -17,7 +11,7 @@ export type InViewProps = {
   transition?: Transition;
   viewOptions?: UseInViewOptions;
   as?: React.ElementType;
-  once?: boolean
+  once?: boolean;
 };
 
 const defaultVariants = {
@@ -31,24 +25,23 @@ export function InView({
   transition,
   viewOptions,
   as = 'div',
-  once
+  once,
 }: InViewProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, viewOptions);
 
-  const [isViewed, setIsViewed] = useState(false)
+  const [isViewed, setIsViewed] = useState(false);
 
   const MotionComponent = motion[as as keyof typeof motion] as typeof as;
 
   return (
     <MotionComponent
       ref={ref}
-      initial='hidden'
+      initial="hidden"
       onAnimationComplete={() => {
-        if (once) setIsViewed(true)
+        if (once) setIsViewed(true);
       }}
-      animate={(isInView || isViewed) ? "visible" : "hidden"}
-
+      animate={isInView || isViewed ? 'visible' : 'hidden'}
       variants={variants}
       transition={transition}
     >

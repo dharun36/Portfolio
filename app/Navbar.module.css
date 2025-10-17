@@ -17,6 +17,6 @@
 }
 
 /* Add shadow only when scrolled down */
-.navbar[data-at-top="false"] .navbar-content {
+.navbar[data-at-top='false'] .navbar-content {
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
 }

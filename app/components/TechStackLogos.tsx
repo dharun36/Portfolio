@@ -1,13 +1,25 @@
-"use client";
+'use client';
 
 import React from 'react';
 import { InfiniteSlider } from '@/components/motion-primitives/infinite-slider';
 import { motion } from 'motion/react';
 import {
-  SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiNodedotjs,
-  SiTailwindcss, SiPython, SiMongodb, SiRedux, SiGithub,
-  SiHtml5, SiCss3, SiPostgresql,
-  SiGraphql, SiDocker, SiFirebase
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiNodedotjs,
+  SiTailwindcss,
+  SiPython,
+  SiMongodb,
+  SiRedux,
+  SiGithub,
+  SiHtml5,
+  SiCss3,
+  SiPostgresql,
+  SiGraphql,
+  SiDocker,
+  SiFirebase,
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa';
 
@@ -22,10 +34,7 @@ const TechLogo = ({ icon, color }: TechLogoProps) => {
       className="flex items-center justify-center mx-8 opacity-70 hover:opacity-100 transition-opacity"
       whileHover={{ scale: 1.2, transition: { duration: 0.2 } }}
     >
-      <div
-        className="text-4xl sm:text-5xl"
-        style={{ color }}
-      >
+      <div className="text-4xl sm:text-5xl" style={{ color }}>
         {icon}
       </div>
     </motion.div>
@@ -51,13 +60,14 @@ export default function TechStackLogos() {
     { icon: <SiPostgresql />, color: '#4169E1' },
     { icon: <SiGraphql />, color: '#E10098' },
     { icon: <SiDocker />, color: '#2496ED' },
-    { icon: <SiFirebase />, color: '#FFCA28' }
+    { icon: <SiFirebase />, color: '#FFCA28' },
   ];
 
   return (
     <div className="w-full py-16 bg-black relative">
       {/* Network-like background effect similar to the image */}
-      <div className="absolute inset-0 opacity-30 pointer-events-none"
+      <div
+        className="absolute inset-0 opacity-30 pointer-events-none"
         style={{
           background: `
             radial-gradient(circle at 20% 50%, rgba(100, 100, 100, 0.05) 0%, transparent 5%),
@@ -66,7 +76,7 @@ export default function TechStackLogos() {
           `,
           backgroundSize: '100% 100%, 100% 100%, 100% 1px',
           backgroundPosition: 'center, center, center',
-          backgroundRepeat: 'no-repeat, no-repeat, repeat-y'
+          backgroundRepeat: 'no-repeat, no-repeat, repeat-y',
         }}
       >
         {/* Network dots and lines */}
@@ -78,7 +88,7 @@ export default function TechStackLogos() {
               width: `${Math.random() * 4 + 1}px`,
               height: `${Math.random() * 4 + 1}px`,
               top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`
+              left: `${Math.random() * 100}%`,
             }}
           ></div>
         ))}
@@ -91,7 +101,7 @@ export default function TechStackLogos() {
               height: '1px',
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 70}%`,
-              transform: `rotate(${Math.random() * 180}deg)`
+              transform: `rotate(${Math.random() * 180}deg)`,
             }}
           ></div>
         ))}
@@ -102,11 +112,7 @@ export default function TechStackLogos() {
           Technologies I Work With
         </h2>
 
-        <InfiniteSlider
-          speed={20}
-          speedOnHover={0}
-          className="py-8"
-        >
+        <InfiniteSlider speed={20} speedOnHover={0} className="py-8">
           {techLogos.map((tech, index) => (
             <TechLogo key={index} icon={tech.icon} color={tech.color} />
           ))}

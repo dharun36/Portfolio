@@ -7,11 +7,7 @@
     "expiryDate": "-",
     "badgeUrl": "images/certifications/dharun-r-23adr036-33c5e2c7-aaa6-4feb-ad5f-45fe330fb252-certificate_page-0001.jpg",
     "credentialUrl": "https://www.credly.com/badges/example-credential-id",
-    "skills": [
-      "MongoDB",
-      "Database Development",
-      "NoSQL"
-    ]
+    "skills": ["MongoDB", "Database Development", "NoSQL"]
   },
   {
     "id": 2,
@@ -21,11 +17,7 @@
     "expiryDate": "-",
     "badgeUrl": "images/certifications/eCertificate - AI foundation_page-0001.jpg",
     "credentialUrl": "https://www.credly.com/badges/example-credential-id-azure",
-    "skills": [
-      "AI",
-      "Machine Learning",
-      "Data Science"
-    ]
+    "skills": ["AI", "Machine Learning", "Data Science"]
   },
   {
     "id": 3,
@@ -35,11 +27,7 @@
     "expiryDate": "2027-09-18",
     "badgeUrl": "images/certifications/eCertificate  - Ai vector.jpg",
     "credentialUrl": "https://www.credential.net/example-credential",
-    "skills": [
-      "Google Cloud",
-      "Big Data",
-      "Data Engineering"
-    ]
+    "skills": ["Google Cloud", "Big Data", "Data Engineering"]
   },
   {
     "id": 4,
@@ -49,11 +37,7 @@
     "expiryDate": "2027-09-30",
     "badgeUrl": "images/certifications/eCertificate - OCI_page-0001.jpg",
     "credentialUrl": "https://www.credly.com/badges/example-kubernetes-id",
-    "skills": [
-      "Kubernetes",
-      "Container Orchestration",
-      "DevOps"
-    ]
+    "skills": ["Kubernetes", "Container Orchestration", "DevOps"]
   },
   {
     "id": 5,
@@ -63,10 +47,6 @@
     "expiryDate": "2027-05-30",
     "badgeUrl": "images/certifications/eCertificate - APEX_page-0001.jpg",
     "credentialUrl": "https://www.credly.com/badges/example-hashicorp-id",
-    "skills": [
-      "Terraform",
-      "Infrastructure as Code",
-      "Cloud Provisioning"
-    ]
+    "skills": ["Terraform", "Infrastructure as Code", "Cloud Provisioning"]
   }
 ]

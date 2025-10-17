@@ -1,12 +1,6 @@
 'use client';
 import { cn } from '@/lib/utils';
-import {
-  motion,
-  AnimatePresence,
-  Transition,
-  Variants,
-  AnimatePresenceProps,
-} from 'motion/react';
+import { motion, AnimatePresence, Transition, Variants, AnimatePresenceProps } from 'motion/react';
 import { useState, useEffect, Children } from 'react';
 
 export type TextLoopProps = {
@@ -54,16 +48,16 @@ export function TextLoop({
       opacity: 1,
       transition: {
         duration: 0.4,
-        ease: [0.25, 0.1, 0.25, 1.0]
-      }
+        ease: [0.25, 0.1, 0.25, 1.0],
+      },
     },
     exit: {
       y: -15,
       opacity: 0,
       transition: {
         duration: 0.3,
-        ease: [0.25, 0.1, 0.25, 1.0]
-      }
+        ease: [0.25, 0.1, 0.25, 1.0],
+      },
     },
   };
 
@@ -72,9 +66,9 @@ export function TextLoop({
       <AnimatePresence mode={mode} initial={false}>
         <motion.div
           key={currentIndex}
-          initial='initial'
-          animate='animate'
-          exit='exit'
+          initial="initial"
+          animate="animate"
+          exit="exit"
           transition={transition}
           variants={variants || motionVariants}
         >

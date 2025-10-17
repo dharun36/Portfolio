@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Portfolio (Next.js App Router)
 
-## Getting Started
+Professional portfolio built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, and GSAP.
 
-First, run the development server:
+### Tech Stack
+- Next.js 15 (App Router) + React 19
+- TypeScript
+- Tailwind CSS
+- Framer Motion + GSAP
+- Radix UI + custom components
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Scripts
+- dev: Run the development server
+- build: Build the app for production
+- start: Start the production server
+- lint: Lint the codebase
+- lint:fix: Lint and auto-fix
+- typecheck: TypeScript checks without emitting
+- format: Format the repository with Prettier
+
+### Project Structure
+```
+my-next-app/
+├─ app/                      # App Router routes and UI sections
+│  ├─ api/                   # Route handlers (API)
+│  ├─ components/            # Page-scoped components (about, certs, contact)
+│  ├─ data/                  # JSON content used by pages
+│  ├─ (sections)             # Top-level sections rendered in page.tsx
+│  ├─ globals.css            # Global styles
+│  └─ layout.tsx             # Root layout
+├─ components/               # Shared, reusable UI components
+│  ├─ motion-primitives/     # Animation primitives (infinite slider, etc.)
+│  └─ ui/                    # UI building blocks (buttons, badges, etc.)
+├─ lib/                      # Utilities
+├─ public/                   # Static assets
+├─ .eslintrc.json            # ESLint configuration
+├─ .prettierrc.json          # Prettier configuration
+└─ tsconfig.json             # TypeScript config and path aliases
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Conventions
+- Import aliases: use `@/` for absolute imports (configured in `tsconfig.json`)
+- Keep shared UI in `components/`, section-specific UI in `app/components/`
+- Add tests and stories close to components when possible
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000 to view the site.
 
-To learn more about Next.js, take a look at the following resources:
+### Lint, Typecheck and Format
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run typecheck
+npm run format
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Deployment
+Follow Next.js deployment docs or deploy to Vercel.

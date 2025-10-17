@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import { FaGithub, FaCode } from 'react-icons/fa';
@@ -32,10 +32,32 @@ interface ContributionProps {
 }
 
 const CodeContributions: React.FC<ContributionProps> = ({
-  githubUsername = "dharun36",
-  leetcodeUsername = "dharun36",
+  githubUsername = 'dharun36',
+  leetcodeUsername = 'dharun36',
   githubContributions = [],
 }) => {
+  // Detect theme for GitHub calendar
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+
+  useEffect(() => {
+    // Check if dark mode is enabled
+    const isDark = document.documentElement.classList.contains('dark');
+    setTheme(isDark ? 'dark' : 'light');
+
+    // Listen for theme changes
+    const observer = new MutationObserver(() => {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(isDark ? 'dark' : 'light');
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   // Custom CSS for the LeetCode calendar
   const calendarStyles = `
     .calendar-container {
@@ -111,7 +133,7 @@ const CodeContributions: React.FC<ContributionProps> = ({
           mediumSolved: data.mediumSolved || 0,
           hardSolved: data.hardSolved || 0,
           ranking: data.ranking,
-          contestRating: data.contestRating
+          contestRating: data.contestRating,
         });
       } catch (err) {
         console.error('Failed to fetch LeetCode data', err);
@@ -136,38 +158,43 @@ const CodeContributions: React.FC<ContributionProps> = ({
   // We no longer need the helper functions for determining color as we're using the LeetCodeHeatMap component
 
   return (
-    <div className="w-full min-h-screen py-12 sm:py-16 md:py-24 flex flex-col" style={{ maxWidth: "100vw", overflowX: "hidden" }}>
+    <div
+      className="w-full py-12 sm:py-16 md:py-24 flex flex-col"
+      style={{ overflowX: 'hidden' }}
+    >
       <style jsx>{calendarStyles}</style>
-      <div className="text-center mb-3 sm:mb-6">
+      <div className="text-center mb-8 sm:mb-12">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
           Code Contributions
         </h2>
-        <p className="text-center text-sm sm:text-base mt-4 mb-4 max-w-2xl mx-auto text-gray-700 dark:text-gray-300">
+        <p className="text-center text-sm sm:text-base mt-4 text-gray-700 dark:text-gray-300">
           My activity on GitHub and LeetCode
         </p>
       </div>
 
-      <div className="w-full max-w-lg sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-3 sm:px-6 md:px-12">
+      <div className="w-full mx-auto">
         <div className="flex flex-col gap-10">
           {/* GitHub Contribution Section - Full Width */}
-          <div className="rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden bg-transparent from-gray-900 via-[#0d1117] to-[#0d1117] p-3 sm:p-4 md:p-6 shadow-lg">
+          <div className="rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden bg-white/5 dark:bg-transparent p-3 sm:p-4 md:p-6 shadow-lg border border-gray-200/20 dark:border-gray-700/30">
             <div className="flex items-center mb-3 sm:mb-6">
-              <FaGithub className="text-xl sm:text-2xl md:text-3xl mr-2 sm:mr-3 text-gray-200" />
-              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white">GitHub Contributions</h3>
+              <FaGithub className="text-xl sm:text-2xl md:text-3xl mr-2 sm:mr-3 text-gray-900 dark:text-gray-200" />
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground">
+                GitHub Contributions
+              </h3>
             </div>
             {/* GitHub Contributions Calendar */}
             <div className="mb-4 sm:mb-6">
               <div className="overflow-x-auto py-4">
                 <GitHubCalendar
                   username={githubUsername}
-                  colorScheme="dark"
+                  colorScheme={theme}
                   blockSize={12}
                   blockMargin={4}
                   fontSize={12}
                   hideColorLegend={false}
                   hideMonthLabels={false}
                   labels={{
-                    totalCount: '{{count}} contributions in the last year'
+                    totalCount: '{{count}} contributions in the last year',
                   }}
                 />
               </div>
@@ -175,16 +202,16 @@ const CodeContributions: React.FC<ContributionProps> = ({
           </div>
 
           {/* LeetCode Stats Section */}
-          <div className="rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden bg-transparent p-3 sm:p-4 md:p-6 shadow-lg">
+          <div className="rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden bg-white/5 dark:bg-transparent p-3 sm:p-4 md:p-6 shadow-lg border border-gray-200/20 dark:border-gray-700/30">
             <div className="flex items-center mb-3 sm:mb-6">
-              <FaCode className="text-xl sm:text-2xl md:text-3xl mr-2 sm:mr-3 text-gray-200" />
-              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white">LeetCode Stats</h3>
+              <FaCode className="text-xl sm:text-2xl md:text-3xl mr-2 sm:mr-3 text-gray-900 dark:text-gray-200" />
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground">
+                LeetCode Stats
+              </h3>
             </div>
-
 
             {/* LeetCode Contributions Calendar */}
             <div className="mb-4 sm:mb-6 bg-transparent">
-
               <div className="overflow-x-auto py-4">
                 {/* LeetCard API with heatmap */}
                 <div className="w-full flex justify-center items-center">

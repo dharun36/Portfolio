@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -36,7 +36,7 @@ const Shimmer: React.FC = () => (
 // Certificate card with brief content
 const CertificateCard: React.FC<{ certification: Certification; isActive: boolean }> = ({
   certification,
-  isActive
+  isActive,
 }) => {
   // Format date to be more readable
   const formatDate = (dateString: string) => {
@@ -50,7 +50,8 @@ const CertificateCard: React.FC<{ certification: Certification; isActive: boolea
         relative overflow-hidden rounded-lg shadow-md 
         ${isActive
           ? 'border-l-4 border-gray-600 dark:border-gray-400 bg-gray-50 dark:bg-gray-700/40'
-          : 'border-l-4 border-transparent bg-white dark:bg-gray-800'}
+          : 'border-l-4 border-transparent bg-white dark:bg-gray-800'
+        }
         h-full flex flex-col p-3 ${!isActive ? 'animate-float' : ''}
         hover:bg-gray-100 dark:hover:bg-gray-700/60
       `}
@@ -58,21 +59,23 @@ const CertificateCard: React.FC<{ certification: Certification; isActive: boolea
       animate={{
         opacity: 1,
         y: 0,
-        transition: { duration: 0.4, ease: [0.19, 1.0, 0.22, 1.0] }
+        transition: { duration: 0.4, ease: [0.19, 1.0, 0.22, 1.0] },
       }}
       transition={{
         duration: 0.4,
-        backgroundColor: { duration: 0.5, ease: [0.19, 1.0, 0.22, 1.0] }
+        backgroundColor: { duration: 0.5, ease: [0.19, 1.0, 0.22, 1.0] },
       }}
       whileHover={{
         scale: 1.02,
-        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'
+        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
       }}
     >
       {isActive && <Shimmer />}
 
       {/* Title and issuer */}
-      <h3 className="font-medium text-sm text-gray-900 dark:text-white truncate mb-1">{certification.title}</h3>
+      <h3 className="font-medium text-sm text-gray-900 dark:text-white truncate mb-1">
+        {certification.title}
+      </h3>
       <p className="text-xs text-gray-700 dark:text-gray-300 mb-1">{certification.issuer}</p>
 
       {/* Issue date */}
@@ -120,7 +123,7 @@ const ResponsiveTilt: React.FC<{
       glarePosition="bottom"
       glareBorderRadius="12px"
       transitionEasing="cubic-bezier(.03,.98,.52,.99)"
-      style={{ transformStyle: "preserve-3d" }}
+      style={{ transformStyle: 'preserve-3d' }}
       className="w-full h-full"
     >
       {children}
@@ -147,10 +150,12 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
         ease: [0.25, 0.46, 0.45, 0.94], // More fluid easing
         opacity: { duration: 0.4 },
         scale: { duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }, // Bouncy scale
-        y: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
+        y: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
       }}
       className="bg-gradient-to-br from-gray-100 to-gray-300 dark:from-gray-800 dark:to-gray-900 rounded-xl shadow-xl h-full border border-gray-200 dark:border-gray-700 cursor-pointer relative group p-6 flex flex-col items-center justify-center text-center"
-    >        {/* Certificate Image */}
+    >
+      {' '}
+      {/* Certificate Image */}
       <motion.div
         className="mb-6 flex items-center justify-center w-full"
         whileHover={{
@@ -158,14 +163,14 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
           rotate: 0.5,
           transition: {
             duration: 0.4,
-            ease: [0.23, 1, 0.32, 1]
-          }
+            ease: [0.23, 1, 0.32, 1],
+          },
         }}
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{
           opacity: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
-          scale: { duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }
+          scale: { duration: 0.8, ease: [0.34, 1.56, 0.64, 1] },
         }}
       >
         <img
@@ -178,7 +183,6 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
           }}
         />
       </motion.div>
-
       {/* Certificate Info */}
       <motion.div
         className="space-y-3"
@@ -187,7 +191,7 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
         transition={{
           duration: 0.6,
           delay: 0.2,
-          ease: [0.25, 0.46, 0.45, 0.94]
+          ease: [0.25, 0.46, 0.45, 0.94],
         }}
       >
         <motion.h3
@@ -197,11 +201,11 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
           transition={{
             duration: 0.5,
             delay: 0.3,
-            ease: [0.23, 1, 0.32, 1]
+            ease: [0.23, 1, 0.32, 1],
           }}
           whileHover={{
             scale: 1.05,
-            transition: { duration: 0.2 }
+            transition: { duration: 0.2 },
           }}
         >
           {certification.title}
@@ -214,7 +218,7 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
           transition={{
             duration: 0.5,
             delay: 0.4,
-            ease: [0.23, 1, 0.32, 1]
+            ease: [0.23, 1, 0.32, 1],
           }}
         >
           {certification.issuer}
@@ -227,18 +231,17 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
           transition={{
             duration: 0.5,
             delay: 0.5,
-            ease: [0.25, 0.46, 0.45, 0.94]
+            ease: [0.25, 0.46, 0.45, 0.94],
           }}
           whileHover={{
             scale: 1.02,
-            transition: { duration: 0.2 }
+            transition: { duration: 0.2 },
           }}
         >
           <FiCalendar className="mr-2" size={14} />
           <span>Issued: {formatDate(certification.issueDate)}</span>
         </motion.div>
       </motion.div>
-
       {/* External link indicator */}
       <motion.div
         className="absolute top-4 right-4 opacity-60 group-hover:opacity-100 transition-opacity duration-300"
@@ -247,7 +250,7 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
         transition={{
           duration: 0.8,
           delay: 0.6,
-          ease: [0.34, 1.56, 0.64, 1]
+          ease: [0.34, 1.56, 0.64, 1],
         }}
         whileHover={{
           scale: 1.2,
@@ -255,13 +258,12 @@ const CertificateDetails: React.FC<{ certification: Certification }> = ({ certif
           opacity: 1,
           transition: {
             duration: 0.2,
-            ease: [0.23, 1, 0.32, 1]
-          }
+            ease: [0.23, 1, 0.32, 1],
+          },
         }}
       >
         <FiExternalLink className="text-gray-600 dark:text-gray-400" size={18} />
       </motion.div>
-
       {/* Click handler */}
       <div
         className="absolute inset-0 md:w-3xl cursor-pointer"
@@ -281,15 +283,11 @@ const CertificationsShowcase: React.FC = () => {
 
   // Previous and next controls
   const handlePrevious = () => {
-    setSelectedCertIndex((prev) =>
-      prev === 0 ? certificationsData.length - 1 : prev - 1
-    );
+    setSelectedCertIndex((prev) => (prev === 0 ? certificationsData.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setSelectedCertIndex((prev) =>
-      prev === certificationsData.length - 1 ? 0 : prev + 1
-    );
+    setSelectedCertIndex((prev) => (prev === certificationsData.length - 1 ? 0 : prev + 1));
   };
 
   // Keyboard navigation
@@ -315,10 +313,10 @@ const CertificationsShowcase: React.FC = () => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: showcaseRef.current,
-        start: "top 80%",
-        end: "top 30%",
-        toggleActions: "play none none none"
-      }
+        start: 'top 80%',
+        end: 'top 30%',
+        toggleActions: 'play none none none',
+      },
     });
 
     // Animate the heading with a split text effect if headingRef exists
@@ -329,7 +327,7 @@ const CertificationsShowcase: React.FC = () => {
         opacity: 0,
         y: 50,
         duration: 0.8,
-        ease: "power3.out"
+        ease: 'power3.out',
       });
     }
 
@@ -339,13 +337,10 @@ const CertificationsShowcase: React.FC = () => {
   }, []);
 
   return (
-    <div
-      ref={showcaseRef}
-      className="w-full py-12 relative overflow-hidden"
-    >
+    <div ref={showcaseRef} className="w-full py-12 relative overflow-hidden z-10">
       {/* Background elements */}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 lg:max-w-5xl">
+      <div className="mx-auto relative z-10">
         {/* Heading with animated underline */}
         <div className="text-center mb-10">
           <motion.div
@@ -364,7 +359,6 @@ const CertificationsShowcase: React.FC = () => {
             </p>
           </motion.div>
         </div>
-
         {/* Mobile selector - Enhanced organization */}
         <div className="lg:hidden mb-6">
           <div className="bg-white/5 dark:bg-black/20 rounded-xl p-4 border border-gray-200/20 dark:border-gray-700/30">
@@ -430,7 +424,8 @@ const CertificationsShowcase: React.FC = () => {
               </ResponsiveTilt>
             </AnimatePresence>
           </div>
-        </div>              {/* Desktop layout - Grid with list and details */}
+        </div>{' '}
+        {/* Desktop layout - Grid with list and details */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -455,10 +450,7 @@ const CertificationsShowcase: React.FC = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.05 }}
                   >
-                    <CertificateCard
-                      certification={cert}
-                      isActive={index === selectedCertIndex}
-                    />
+                    <CertificateCard certification={cert} isActive={index === selectedCertIndex} />
                   </motion.div>
                 ))}
               </div>
@@ -513,7 +505,6 @@ const CertificationsShowcase: React.FC = () => {
             </AnimatePresence>
           </div>
         </motion.div>
-
       </div>
     </div>
   );

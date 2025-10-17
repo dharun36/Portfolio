@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 interface LustreTextProps {
   text: string;
@@ -11,20 +11,20 @@ const LustreText: React.FC<LustreTextProps> = ({
   text,
   disabled = false,
   speed = 5,
-  className = "",
+  className = '',
 }) => {
   const animationStyle = {
     animationDuration: `${speed}s`,
-    animationTimingFunction: "linear",
-    animationIterationCount: "infinite",
-    animationFillMode: "forwards",
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+    animationFillMode: 'forwards',
   };
 
   return (
     <span
       className={`
     lustre-text
-    ${!disabled ? "animate-shine" : ""}
+    ${!disabled ? 'animate-shine' : ''}
     dark:lustre-dark lustre-light
     ${className}
   `}

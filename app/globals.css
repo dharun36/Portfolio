@@ -16,8 +16,6 @@
   white-space: nowrap;
 }
 
-
-
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -86,8 +84,6 @@
     --chart-5: 340 75% 55%;
   }
 }
-
-
 
 @layer base {
   * {
@@ -185,7 +181,7 @@ body {
 
 /* Specifically for the ScrollStack component */
 .scroll-stack-inner,
-[class*="overflow-y-auto"] {
+[class*='overflow-y-auto'] {
   -ms-overflow-style: none;
   /* IE and Edge */
   scrollbar-width: none;
@@ -193,7 +189,7 @@ body {
 }
 
 .scroll-stack-inner::-webkit-scrollbar,
-[class*="overflow-y-auto"]::-webkit-scrollbar {
+[class*='overflow-y-auto']::-webkit-scrollbar {
   display: none;
   /* Chrome, Safari and Opera */
 }

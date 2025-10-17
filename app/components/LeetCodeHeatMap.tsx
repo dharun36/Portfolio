@@ -12,10 +12,7 @@ interface DayData {
   count: number;
 }
 
-const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
-  data = [],
-  colorScheme = 'dark'
-}) => {
+const LeetCodeHeatMap: React.FC<HeatMapProps> = ({ data = [], colorScheme = 'dark' }) => {
   // Get last 12 months (364 days)
   const today = new Date();
   const startDate = new Date(today);
@@ -31,7 +28,7 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
 
   // Group data by date
   const dateMap: Record<string, number> = {};
-  data.forEach(item => {
+  data.forEach((item) => {
     if (dateMap[item.date]) {
       dateMap[item.date] += item.count;
     } else {
@@ -41,14 +38,14 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
 
   // Determine color intensity based on count
   const getColorClass = (count: number) => {
-    if (count === 0) return "bg-gray-100 dark:bg-gray-800/30";
-    if (count === 1) return "bg-[#f7cf7c]/40";
-    if (count === 2) return "bg-[#f7cf7c]/60";
-    if (count === 3) return "bg-[#f7cf7c]/80";
-    if (count === 4) return "bg-[#f7cf7c]";
-    if (count <= 6) return "bg-[#f89f1b]/80";
-    if (count <= 9) return "bg-[#f89f1b]/90";
-    return "bg-[#f89f1b]";
+    if (count === 0) return 'bg-gray-100 dark:bg-gray-800/30';
+    if (count === 1) return 'bg-[#f7cf7c]/40';
+    if (count === 2) return 'bg-[#f7cf7c]/60';
+    if (count === 3) return 'bg-[#f7cf7c]/80';
+    if (count === 4) return 'bg-[#f7cf7c]';
+    if (count <= 6) return 'bg-[#f89f1b]/80';
+    if (count <= 9) return 'bg-[#f89f1b]/90';
+    return 'bg-[#f89f1b]';
   };
 
   // Get day of week (0-6, Sunday-Saturday)
@@ -58,7 +55,9 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
   };
 
   // Group dates by day of week
-  const dayGroups: DayData[][] = Array(7).fill(0).map(() => [] as DayData[]);
+  const dayGroups: DayData[][] = Array(7)
+    .fill(0)
+    .map(() => [] as DayData[]);
 
   dates.forEach((dateString) => {
     const dayOfWeek = getDayOfWeek(dateString);
@@ -72,13 +71,26 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
     return date.toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',
-      year: 'numeric'
+      year: 'numeric',
     });
   };
 
   // Get month labels for display
   const getMonthLabels = () => {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     const labels = [];
 
     // Get months from dates (starting from oldest)
@@ -94,7 +106,7 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
         // Add previous month label
         labels.push({
           month: currentMonthString,
-          position: (currentMonthPosition / dates.length) * 100
+          position: (currentMonthPosition / dates.length) * 100,
         });
 
         currentMonth = month;
@@ -106,7 +118,7 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
     // Add last month
     labels.push({
       month: currentMonthString,
-      position: (currentMonthPosition / dates.length) * 100
+      position: (currentMonthPosition / dates.length) * 100,
     });
 
     return labels;
@@ -143,7 +155,7 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
         <div className="flex gap-1">
           {dayGroups.map((days, dayOfWeek) => (
             <div key={dayOfWeek} className="flex flex-col gap-1">
-              {days.map(day => (
+              {days.map((day) => (
                 <div
                   key={day.date}
                   className={`w-3 h-3 rounded-sm ${getColorClass(day.count)}`}
@@ -159,7 +171,7 @@ const LeetCodeHeatMap: React.FC<HeatMapProps> = ({
       <div className="flex justify-between mt-2 items-center">
         <span className="text-xs text-gray-500 dark:text-gray-400">Less</span>
         <div className="flex gap-1">
-          {[0, 1, 2, 4, 6, 10].map(count => (
+          {[0, 1, 2, 4, 6, 10].map((count) => (
             <div
               key={count}
               className={`w-3 h-3 rounded-sm ${getColorClass(count)}`}

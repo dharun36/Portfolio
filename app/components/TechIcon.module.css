@@ -17,7 +17,9 @@
 .techIconWrapper span {
   opacity: 0;
   transform: translateY(-5px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
   position: relative;
   z-index: 2;
   font-weight: 600;

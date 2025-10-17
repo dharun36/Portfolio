@@ -7,10 +7,7 @@ export async function POST(request: NextRequest) {
     const { username } = body;
 
     if (!username) {
-      return NextResponse.json(
-        { error: 'Username is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Username is required' }, { status: 400 });
     }
 
     // LeetCode GraphQL API endpoint
@@ -35,27 +32,20 @@ export async function POST(request: NextRequest) {
           }
         }
       `,
-      variables: { username }
+      variables: { username },
     };
 
-    const response = await axios.post(
-      'https://leetcode.com/graphql',
-      graphqlQuery,
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          'User-Agent': 'Mozilla/5.0'
-        }
-      }
-    );
+    const response = await axios.post('https://leetcode.com/graphql', graphqlQuery, {
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0',
+      },
+    });
 
     const userData = response.data.data.matchedUser;
 
     if (!userData) {
-      return NextResponse.json(
-        { error: 'User not found' },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
     // Extract submission stats
@@ -69,7 +59,9 @@ export async function POST(request: NextRequest) {
     // Process submission calendar
     let submissionCalendar = {};
     try {
-      submissionCalendar = userData.submissionCalendar ? JSON.parse(userData.submissionCalendar) : {};
+      submissionCalendar = userData.submissionCalendar
+        ? JSON.parse(userData.submissionCalendar)
+        : {};
     } catch (e) {
       console.error('Error parsing submission calendar:', e);
       submissionCalendar = {};
@@ -82,14 +74,10 @@ export async function POST(request: NextRequest) {
       username: userData.username,
       ...stats,
       ranking,
-      submissionCalendar
+      submissionCalendar,
     });
-
   } catch (error) {
     console.error('Error fetching LeetCode data:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch LeetCode profile' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to fetch LeetCode profile' }, { status: 500 });
   }
 }

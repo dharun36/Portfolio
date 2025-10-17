@@ -1,13 +1,29 @@
-"use client";
+'use client';
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Badge } from "@/components/ui/badge";
+import { Badge } from '@/components/ui/badge';
 import {
-  SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiNodedotjs,
-  SiTailwindcss, SiPython, SiMongodb, SiRedux, SiGithub,
-  SiHtml5, SiCss3, SiDocker, SiFirebase, SiAmazon,
-  SiVercel, SiVite, SiNetlify, SiFigma, SiStrapi
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiNodedotjs,
+  SiTailwindcss,
+  SiPython,
+  SiMongodb,
+  SiRedux,
+  SiGithub,
+  SiHtml5,
+  SiCss3,
+  SiDocker,
+  SiFirebase,
+  SiAmazon,
+  SiVercel,
+  SiVite,
+  SiNetlify,
+  SiFigma,
+  SiStrapi,
 } from 'react-icons/si';
 import { FaJava, FaGitAlt, FaAws } from 'react-icons/fa';
 import GitHubCalendar from 'react-github-calendar';
@@ -21,7 +37,12 @@ interface TechLogoProps {
 }
 
 // Component for rendering a single tech icon with hover effects
-const TechIcon = ({ icon, color, name, keyPrefix = '' }: TechLogoProps & { keyPrefix?: string }) => {
+const TechIcon = ({
+  icon,
+  color,
+  name,
+  keyPrefix = '',
+}: TechLogoProps & { keyPrefix?: string }) => {
   return (
     <motion.div
       key={`${keyPrefix}${name}`}
@@ -29,7 +50,7 @@ const TechIcon = ({ icon, color, name, keyPrefix = '' }: TechLogoProps & { keyPr
       whileHover={{
         scale: 1.15,
         y: -2,
-        transition: { duration: 0.2 }
+        transition: { duration: 0.2 },
       }}
     >
       <div className={`text-2xl sm:text-3xl md:text-4xl ${styles.techIcon}`} style={{ color }}>
@@ -45,7 +66,6 @@ const TechIcon = ({ icon, color, name, keyPrefix = '' }: TechLogoProps & { keyPr
   );
 };
 
-
 // Custom Tech Stack Marquee optimized for About page
 export default function AboutTechStackMarquee() {
   // Tech stack icons with their brand colors and names - first row
@@ -58,7 +78,7 @@ export default function AboutTechStackMarquee() {
     { icon: <SiTailwindcss />, color: '#06B6D4', name: 'Tailwind' },
     { icon: <SiPython />, color: '#3776AB', name: 'Python' },
     { icon: <SiMongodb />, color: '#47A248', name: 'MongoDB' },
-    { icon: <SiRedux />, color: '#764ABC', name: 'Redux' }
+    { icon: <SiRedux />, color: '#764ABC', name: 'Redux' },
   ];
 
   // Tech stack icons - second row
@@ -73,10 +93,8 @@ export default function AboutTechStackMarquee() {
     { icon: <FaAws />, color: '#FF9900', name: 'AWS' },
     { icon: <SiDocker />, color: '#2496ED', name: 'Docker' },
     { icon: <SiFigma />, color: '#F24E1E', name: 'Figma' },
-    { icon: <SiFirebase />, color: '#FFCA28', name: 'Firebase' }
+    { icon: <SiFirebase />, color: '#FFCA28', name: 'Firebase' },
   ];
-
-
 
   return (
     <>
@@ -91,33 +109,47 @@ export default function AboutTechStackMarquee() {
 
         {/* First row - left to right */}
         <div className="marquee-row mb-4 sm:mb-6 hover:bg-transparent hover:border-none md:mb-8 rounded-xl bg-transparent">
-          <div className="marquee-container" style={{ maxWidth: "100%" }}>
-            <div className="flex animate-marquee-left pt-2" style={{ maxWidth: "100%" }}>
+          <div className="marquee-container" style={{ maxWidth: '100%' }}>
+            <div className="flex animate-marquee-left pt-2" style={{ maxWidth: '100%' }}>
               {techLogosRow1.map((tech, index) => (
                 <TechIcon key={index} icon={tech.icon} color={tech.color} name={tech.name} />
               ))}
               {techLogosRow1.map((tech, index) => (
-                <TechIcon key={`repeat1-${index}`} icon={tech.icon} color={tech.color} name={tech.name} keyPrefix="repeat1-" />
+                <TechIcon
+                  key={`repeat1-${index}`}
+                  icon={tech.icon}
+                  color={tech.color}
+                  name={tech.name}
+                  keyPrefix="repeat1-"
+                />
               ))}
             </div>
           </div>
         </div>
 
         {/* Second row - right to left */}
-        <div className="marquee-row mb-4 sm:mb-6 hover:bg-transparent hover:border-none md:mb-8 rounded-xl bg-transparent" style={{ maxWidth: "100%", overflowX: "hidden" }}>
-          <div className="marquee-container" style={{ maxWidth: "100%" }}>
-            <div className="flex animate-marquee-right pt-2" style={{ maxWidth: "100%" }}>
+        <div
+          className="marquee-row mb-4 sm:mb-6 hover:bg-transparent hover:border-none md:mb-8 rounded-xl bg-transparent"
+          style={{ maxWidth: '100%', overflowX: 'hidden' }}
+        >
+          <div className="marquee-container" style={{ maxWidth: '100%' }}>
+            <div className="flex animate-marquee-right pt-2" style={{ maxWidth: '100%' }}>
               {techLogosRow2.map((tech, index) => (
                 <TechIcon key={index} icon={tech.icon} color={tech.color} name={tech.name} />
               ))}
               {techLogosRow2.map((tech, index) => (
-                <TechIcon key={`repeat2-${index}`} icon={tech.icon} color={tech.color} name={tech.name} keyPrefix="repeat2-" />
+                <TechIcon
+                  key={`repeat2-${index}`}
+                  icon={tech.icon}
+                  color={tech.color}
+                  name={tech.name}
+                  keyPrefix="repeat2-"
+                />
               ))}
             </div>
           </div>
         </div>
-
-      </div >
+      </div>
     </>
   );
 }

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React from 'react';
 import certificationsData from '../data/certifications.json';
@@ -16,7 +16,10 @@ interface Certification {
   skills: string[];
 }
 
-const CertificationCard: React.FC<{ certification: Certification; index: number }> = ({ certification, index }) => {
+const CertificationCard: React.FC<{ certification: Certification; index: number }> = ({
+  certification,
+  index,
+}) => {
   // Format dates to be more readable
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -56,12 +59,11 @@ const CertificationCard: React.FC<{ certification: Certification; index: number 
         <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-1">
           {certification.title}
         </h3>
-        <p className="text-xs text-gray-700 dark:text-gray-300 mb-1">
-          {certification.issuer}
-        </p>
+        <p className="text-xs text-gray-700 dark:text-gray-300 mb-1">{certification.issuer}</p>
 
         <div className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-          {formatDate(certification.issueDate)} - {certification.expiryDate ? formatDate(certification.expiryDate) : 'No Expiration'}
+          {formatDate(certification.issueDate)} -{' '}
+          {certification.expiryDate ? formatDate(certification.expiryDate) : 'No Expiration'}
         </div>
 
         <div className="flex flex-wrap gap-1 mt-1">
@@ -95,21 +97,35 @@ const Certifications: React.FC = () => {
           <tbody>
             {/* Group certifications in rows of 3 */}
             {Array.from({ length: Math.ceil(certificationsData.length / 3) }).map((_, rowIndex) => (
-              <tr key={rowIndex} style={{ display: 'flex', flexDirection: 'row', width: '100%', marginBottom: '20px' }}>
-                {certificationsData.slice(rowIndex * 3, rowIndex * 3 + 3).map((certification, colIndex) => (
-                  <td key={certification.id} style={{ flex: '1 0 33.33%', padding: '0 5px', boxSizing: 'border-box' }}>
-                    <CertificationCard
-                      certification={certification as Certification}
-                      index={rowIndex * 3 + colIndex}
-                    />
-                  </td>
-                ))}
+              <tr
+                key={rowIndex}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  width: '100%',
+                  marginBottom: '20px',
+                }}
+              >
+                {certificationsData
+                  .slice(rowIndex * 3, rowIndex * 3 + 3)
+                  .map((certification, colIndex) => (
+                    <td
+                      key={certification.id}
+                      style={{ flex: '1 0 33.33%', padding: '0 5px', boxSizing: 'border-box' }}
+                    >
+                      <CertificationCard
+                        certification={certification as Certification}
+                        index={rowIndex * 3 + colIndex}
+                      />
+                    </td>
+                  ))}
                 {/* Add empty cells if needed to complete the row */}
                 {rowIndex * 3 + 3 > certificationsData.length &&
-                  Array.from({ length: rowIndex * 3 + 3 - certificationsData.length }).map((_, i) => (
-                    <td key={`empty-${i}`} style={{ flex: '1 0 33.33%', padding: '0 5px' }}></td>
-                  ))
-                }
+                  Array.from({ length: rowIndex * 3 + 3 - certificationsData.length }).map(
+                    (_, i) => (
+                      <td key={`empty-${i}`} style={{ flex: '1 0 33.33%', padding: '0 5px' }}></td>
+                    ),
+                  )}
               </tr>
             ))}
           </tbody>

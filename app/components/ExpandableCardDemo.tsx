@@ -1,11 +1,14 @@
-"use client";
+'use client';
 
-import React, { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import certificationsData from '../data/certifications.json';
 
 // Hook for handling clicks outside a component
-export function useOutsideClick(ref: React.RefObject<HTMLElement>, handler: (event: MouseEvent | TouchEvent) => void) {
+export function useOutsideClick(
+  ref: React.RefObject<HTMLElement>,
+  handler: (event: MouseEvent | TouchEvent) => void,
+) {
   useEffect(() => {
     const listener = (event: MouseEvent | TouchEvent) => {
       if (!ref.current || ref.current.contains(event.target as Node)) {
@@ -14,12 +17,12 @@ export function useOutsideClick(ref: React.RefObject<HTMLElement>, handler: (eve
       handler(event);
     };
 
-    document.addEventListener("mousedown", listener);
-    document.addEventListener("touchstart", listener);
+    document.addEventListener('mousedown', listener);
+    document.addEventListener('touchstart', listener);
 
     return () => {
-      document.removeEventListener("mousedown", listener);
-      document.removeEventListener("touchstart", listener);
+      document.removeEventListener('mousedown', listener);
+      document.removeEventListener('touchstart', listener);
     };
   }, [ref, handler]);
 }
@@ -40,38 +43,44 @@ export function ExpandableCardDemo() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         setActive(null);
       }
     }
 
-    if (active && typeof active === "object") {
-      document.body.style.overflow = "hidden";
+    if (active && typeof active === 'object') {
+      document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = 'auto';
     }
 
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [active]);
 
   useOutsideClick(ref as React.RefObject<HTMLElement>, () => setActive(null));
 
   // Format certificate data to match the cards format
-  const cards = certificationsData.map(cert => ({
+  const cards = certificationsData.map((cert) => ({
     title: cert.title,
     description: cert.issuer,
     src: cert.badgeUrl,
-    ctaText: "Verify",
+    ctaText: 'Verify',
     ctaLink: cert.credentialUrl,
     content: () => {
-      const issueDate = new Date(cert.issueDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-      const expiryDate = cert.expiryDate ? new Date(cert.expiryDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : 'No Expiration';
+      const issueDate = new Date(cert.issueDate).toLocaleDateString('en-US', {
+        month: 'long',
+        year: 'numeric',
+      });
+      const expiryDate = cert.expiryDate
+        ? new Date(cert.expiryDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+        : 'No Expiration';
 
       return (
         <div>
           <p className="mb-4">
-            <strong>Issued:</strong> {issueDate}<br />
+            <strong>Issued:</strong> {issueDate}
+            <br />
             <strong>Expires:</strong> {expiryDate}
           </p>
           <div className="mb-4">
@@ -88,8 +97,8 @@ export function ExpandableCardDemo() {
             </div>
           </div>
           <p>
-            This certification validates expertise in {cert.skills.join(", ")}.
-            Click the verify button to view the credential details on the issuer's platform.
+            This certification validates expertise in {cert.skills.join(', ')}. Click the verify
+            button to view the credential details on the issuer's platform.
           </p>
         </div>
       );
@@ -99,7 +108,7 @@ export function ExpandableCardDemo() {
   return (
     <>
       <AnimatePresence>
-        {active && typeof active === "object" && (
+        {active && typeof active === 'object' && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -109,7 +118,7 @@ export function ExpandableCardDemo() {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {active && typeof active === "object" ? (
+        {active && typeof active === 'object' ? (
           <div className="fixed inset-0 grid place-items-center z-[100]">
             <motion.button
               key={`button-${active.title}-${id}`}
@@ -184,9 +193,7 @@ export function ExpandableCardDemo() {
                     exit={{ opacity: 0 }}
                     className="text-gray-600 dark:text-gray-400 text-xs md:text-sm lg:text-base h-40 md:h-fit pb-10 flex flex-col items-start gap-4 overflow-auto [mask:linear-gradient(to_bottom,white,white,transparent)] [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
                   >
-                    {typeof active.content === "function"
-                      ? active.content()
-                      : active.content}
+                    {typeof active.content === 'function' ? active.content() : active.content}
                   </motion.div>
                 </div>
               </div>

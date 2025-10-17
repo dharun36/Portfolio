@@ -2,8 +2,8 @@
   Installed from https://reactbits.dev/ts/tailwind/
 */
 
-import React, { ReactNode, useLayoutEffect, useRef, useCallback } from "react";
-import Lenis from "lenis";
+import React, { ReactNode, useLayoutEffect, useRef, useCallback } from 'react';
+import Lenis from 'lenis';
 
 export interface ScrollStackItemProps {
   itemClassName?: string;
@@ -13,15 +13,15 @@ export interface ScrollStackItemProps {
 
 export const ScrollStackItem: React.FC<ScrollStackItemProps> = ({
   children,
-  itemClassName = "",
+  itemClassName = '',
   style,
 }) => (
   <div
     className={`scroll-stack-card relative h-96 mx-auto my-8 rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] dark:shadow-[0_0_30px_rgba(160,160,160,0.1)] box-border origin-top ${itemClassName}`.trim()}
     style={{
-      backfaceVisibility: "hidden",
-      marginLeft: "auto",
-      marginRight: "auto",
+      backfaceVisibility: 'hidden',
+      marginLeft: 'auto',
+      marginRight: 'auto',
       transition: 'none', // Explicitly disable transitions
       ...style,
     }}
@@ -47,12 +47,12 @@ interface ScrollStackProps {
 
 const ScrollStack: React.FC<ScrollStackProps> = ({
   children,
-  className = "",
+  className = '',
   itemDistance = 100,
   itemScale = 0.03,
   itemStackDistance = 30,
-  stackPosition = "20%",
-  scaleEndPosition = "10%",
+  stackPosition = '20%',
+  scaleEndPosition = '10%',
   baseScale = 0.85,
   // Remove unused or transition-related props
   scaleDuration = 0, // Set to 0 to disable
@@ -100,9 +100,9 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       if (!card) return;
 
       const cardTop = card.offsetTop;
-      const triggerStart = cardTop - stackPositionPx - (itemStackDistance * i);
+      const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
       const triggerEnd = cardTop - scaleEndPositionPx;
-      const pinStart = cardTop - stackPositionPx - (itemStackDistance * i);
+      const pinStart = cardTop - stackPositionPx - itemStackDistance * i;
       const pinEnd = endElementTop - containerHeight / 2;
 
       // Simplify scale calculation - less smooth but more performant
@@ -116,7 +116,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         }
       }
 
-      const targetScale = baseScale + (i * itemScale);
+      const targetScale = baseScale + i * itemScale;
       const scale = 1 - scaleProgress * (1 - targetScale);
       // Remove rotation effect
       const rotation = 0;
@@ -128,21 +128,22 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       const isPinned = scrollTop >= pinStart && scrollTop <= pinEnd;
 
       if (isPinned) {
-        translateY = scrollTop - cardTop + stackPositionPx + (itemStackDistance * i);
+        translateY = scrollTop - cardTop + stackPositionPx + itemStackDistance * i;
       } else if (scrollTop > pinEnd) {
-        translateY = pinEnd - cardTop + stackPositionPx + (itemStackDistance * i);
+        translateY = pinEnd - cardTop + stackPositionPx + itemStackDistance * i;
       }
 
       const newTransform = {
         translateY: Math.round(translateY * 100) / 100,
         scale: Math.round(scale * 1000) / 1000,
         rotation: Math.round(rotation * 100) / 100,
-        blur: Math.round(blur * 100) / 100
+        blur: Math.round(blur * 100) / 100,
       };
 
       const lastTransform = lastTransformsRef.current.get(i);
       // Increase threshold to reduce update frequency - prevents micro-updates that cause glittering
-      const hasChanged = !lastTransform ||
+      const hasChanged =
+        !lastTransform ||
         Math.abs(lastTransform.translateY - newTransform.translateY) > 0.5 ||
         Math.abs(lastTransform.scale - newTransform.scale) > 0.005 ||
         Math.abs(lastTransform.rotation - newTransform.rotation) > 0.5 ||
@@ -229,7 +230,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const cards = Array.from(scroller.querySelectorAll(".scroll-stack-card")) as HTMLElement[];
+    const cards = Array.from(scroller.querySelectorAll('.scroll-stack-card')) as HTMLElement[];
     cardsRef.current = cards;
     const transformsCache = lastTransformsRef.current;
 
@@ -310,7 +311,9 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       // lenisRef is intentionally left alone for nested usage to avoid re-capturing
       // scroll events. If you need Lenis on this component, re-enable setupLenis
       // and ensure it doesn't call preventDefault on wheel/touch events.
-      scroller.removeEventListener('wheel', wheelCapture, { capture: true } as EventListenerOptions);
+      scroller.removeEventListener('wheel', wheelCapture, {
+        capture: true,
+      } as EventListenerOptions);
       scroller.removeEventListener('scroll', onScroll);
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onResize);
@@ -340,10 +343,10 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       ref={scrollerRef}
       style={{
         // allow scroll chaining so parent can scroll when this scroller reaches an edge
-        overscrollBehavior: "auto",
+        overscrollBehavior: 'auto',
         // Remove GPU acceleration hints
-        msOverflowStyle: 'none',  /* IE and Edge */
-        scrollbarWidth: 'none',   /* Firefox */
+        msOverflowStyle: 'none' /* IE and Edge */,
+        scrollbarWidth: 'none' /* Firefox */,
       }}
     >
       <div className="scroll-stack-inner pt-[10vh] px-4 sm:px-6 md:px-10 lg:px-20 pb-[10rem] min-h-screen">

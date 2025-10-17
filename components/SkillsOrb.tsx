@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 
 type Skill = {
@@ -17,7 +17,17 @@ interface SkillsOrbProps {
 
 export default function SkillsOrb({ skills }: SkillsOrbProps) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const categories = Array.from(new Set(skills.map(skill => skill.category)));
+  const categories = Array.from(new Set(skills.map((skill) => skill.category)));
+
+  // Generate stable random positions to avoid hydration mismatch
+  const skillPositions = useMemo(() =>
+    skills.map(() => ({
+      left: Math.random() * 80 + 10,
+      top: Math.random() * 80 + 10,
+      duration: 10 + Math.random() * 10,
+    })),
+    [skills]
+  );
 
   return (
     <div className="w-full py-16">
@@ -46,55 +56,58 @@ export default function SkillsOrb({ skills }: SkillsOrbProps) {
 
       <div className="relative w-full h-[500px] bg-gradient-to-br from-gray-50 to-gray-200 dark:from-gray-900 dark:to-gray-800 rounded-3xl overflow-hidden">
         {skills
-          .filter(skill => !activeCategory || skill.category === activeCategory)
-          .map((skill, i) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{
-                opacity: 1,
-                scale: skill.level / 100 + 0.5,
-                transition: { delay: i * 0.1, duration: 0.5 }
-              }}
-              className="absolute"
-              style={{
-                left: `${Math.random() * 80 + 10}%`,
-                top: `${Math.random() * 80 + 10}%`,
-                backgroundColor: skill.color,
-              }}
-            >
+          .filter((skill) => !activeCategory || skill.category === activeCategory)
+          .map((skill, i) => {
+            const position = skillPositions[skills.indexOf(skill)];
+            return (
               <motion.div
-                className="relative flex items-center justify-center rounded-full text-white font-medium p-1"
-                whileHover={{
-                  scale: 1.2,
-                  boxShadow: '0 0 15px rgba(255,255,255,0.5)'
-                }}
+                key={skill.name}
+                initial={{ opacity: 0, scale: 0 }}
                 animate={{
-                  x: [0, 10, -10, 10, 0],
-                  y: [0, -10, 10, -10, 0],
-                  transition: {
-                    duration: 10 + Math.random() * 10,
-                    repeat: Infinity,
-                    repeatType: "reverse"
-                  }
+                  opacity: 1,
+                  scale: skill.level / 100 + 0.5,
+                  transition: { delay: i * 0.1, duration: 0.5 },
+                }}
+                className="absolute"
+                style={{
+                  left: `${position.left}%`,
+                  top: `${position.top}%`,
+                  backgroundColor: skill.color,
                 }}
               >
-                <div
-                  className="flex flex-col items-center justify-center rounded-full"
-                  style={{
-                    width: `${skill.level}px`,
-                    height: `${skill.level}px`,
-                    minWidth: '60px',
-                    minHeight: '60px'
+                <motion.div
+                  className="relative flex items-center justify-center rounded-full text-white font-medium p-1"
+                  whileHover={{
+                    scale: 1.2,
+                    boxShadow: '0 0 15px rgba(255,255,255,0.5)',
+                  }}
+                  animate={{
+                    x: [0, 10, -10, 10, 0],
+                    y: [0, -10, 10, -10, 0],
+                    transition: {
+                      duration: position.duration,
+                      repeat: Infinity,
+                      repeatType: 'reverse',
+                    },
                   }}
                 >
-                  {skill.icon}
-                  <span className="text-xs">{skill.name}</span>
-                  <span className="text-[10px] opacity-70">{skill.level}%</span>
-                </div>
+                  <div
+                    className="flex flex-col items-center justify-center rounded-full"
+                    style={{
+                      width: `${skill.level}px`,
+                      height: `${skill.level}px`,
+                      minWidth: '60px',
+                      minHeight: '60px',
+                    }}
+                  >
+                    {skill.icon}
+                    <span className="text-xs">{skill.name}</span>
+                    <span className="text-[10px] opacity-70">{skill.level}%</span>
+                  </div>
+                </motion.div>
               </motion.div>
-            </motion.div>
-          ))}
+            );
+          })}
       </div>
     </div>
   );
